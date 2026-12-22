@@ -4,10 +4,8 @@
 // RGB (0-255)
 let COLORS_255 = {
   BLACK: [0, 0, 0],
-  BLUE: [0, 255, 255],
   RED: [255, 0, 0],
   ORANGE: [255, 50, 0],
-  LIGHT_GREEN: [0, 255, 50],
   DARK_GREEN: [0, 255, 0]
 };
 
@@ -37,31 +35,25 @@ function updateLed() {
   let isWeekend = (day === 0 || day === 6);
   let isSummer = (month >= 4 && month <= 9);
 
-  let colorName = "BLUE"; // default for night tariff
+  let colorName = "DARK_GREEN";
 
   if (isSummer) {
     if (isWeekend) {
       print("Summer weekend.");
-      if (hour >= 7 && hour < 9) colorName = "LIGHT_GREEN";
-      else if (hour >= 9 && hour < 17) colorName = "DARK_GREEN";
-      else if (hour >= 17 && hour < 21) colorName = "LIGHT_GREEN";
     } else {
       print("Summer workday.");
-      if (hour >= 7 && hour < 9) colorName = "RED";
-      else if (hour >= 9 && hour < 17) colorName = "LIGHT_GREEN";
-      else if (hour >= 17 && hour < 21) colorName = "RED";
+      if (hour >= 7 && hour < 13) colorName = "ORANGE";
+      else if (hour >= 13 && hour < 19) colorName = "DARK_GREEN";
+      else if (hour >= 19 && hour < 22) colorName = "RED";
     }
   } else { // Winter
     if (isWeekend) {
       print("Winter weekend.");
-      if (hour >= 7 && hour < 10) colorName = "ORANGE";
-      else if (hour >= 10 && hour < 15) colorName = "DARK_GREEN";
-      else if (hour >= 15 && hour < 21) colorName = "ORANGE";
     } else {
       print("Winter workday.");
-      if (hour >= 7 && hour < 10) colorName = "RED";
-      else if (hour >= 10 && hour < 15) colorName = "ORANGE";
-      else if (hour >= 15 && hour < 21) colorName = "RED";
+      if (hour >= 7 && hour < 13) colorName = "ORANGE";
+      else if (hour >= 13 && hour < 16) colorName = "DARK_GREEN";
+      else if (hour >= 16 && hour < 21) colorName = "RED";
     }
   }
 
@@ -99,7 +91,7 @@ function updateLed() {
 
 // Intro sequence
 
-let introSequence = ["BLACK", "BLUE", "RED", "ORANGE", "LIGHT_GREEN", "DARK_GREEN", "BLACK"];
+let introSequence = ["BLACK", "RED", "ORANGE", "DARK_GREEN", "BLACK"];
 let introStep = 0;
 
 function runIntro() {
