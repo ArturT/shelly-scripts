@@ -29,6 +29,40 @@ Summer has two green colors:
 * 🍏 light green - for cheap hours during workdays
 * 🟢 dark green - for the cheapest hours during weekend
 
+### Script: LED Light match Tauron G13 tariff
+
+Source: `shelly-plug-s-gen3/led-light-match-tauron-g13-tariff.js`
+
+__Configuration of the script:__
+
+Ensure `Run on startup` is `ON`.
+
+__About the script:__
+
+The LED light matches Tauron G13 tariff. It uses three colors:
+
+* 🔴 red - limit energy use (peak hours)
+* 🟠 orange - neutral tariff
+* 🟢 green - use energy
+
+![Tauron G13 tariff hours](images/g13-tariff-hours.png)
+
+Schedule:
+
+* Summer (1 April - 30 September), workdays:
+  * 07:00 - 13:00 - 🟠 orange
+  * 13:00 - 19:00 - 🟢 green
+  * 19:00 - 22:00 - 🔴 red
+  * 22:00 - 07:00 - 🟢 green
+* Winter (1 October - 31 March), workdays:
+  * 07:00 - 13:00 - 🟠 orange
+  * 13:00 - 16:00 - 🟢 green
+  * 16:00 - 21:00 - 🔴 red
+  * 21:00 - 07:00 - 🟢 green
+* Weekends: 🟢 green all day
+
+Weekends are Saturday and Sunday only. The script does not know public holidays, so they show as workdays.
+
 ### Script: Temperature Checker
 
 Check the device temperature every 10 seconds and show in diagnostics logs.
