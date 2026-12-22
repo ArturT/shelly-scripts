@@ -66,9 +66,9 @@ Schedule:
   * 13:00 - 16:00 - 🟢 green
   * 16:00 - 21:00 - 🔴 red
   * 21:00 - 07:00 - 🟢 green
-* Weekends: 🟢 green all day
+* Weekends and public holidays: 🟢 green all day
 
-Weekends are Saturday and Sunday only. The script does not know public holidays, so they show as workdays.
+The script covers all public holidays in Poland, both fixed and movable (based on Easter), for any year.
 
 ### Script: Temperature Checker
 
