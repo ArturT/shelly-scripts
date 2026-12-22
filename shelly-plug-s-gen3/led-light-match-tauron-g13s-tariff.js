@@ -21,6 +21,64 @@ function getConvertedColor(colorName) {
   ];
 }
 
+// Public holidays in Poland with a fixed date: [month, day]
+let FIXED_HOLIDAYS = [
+  [1, 1],   // New Year's Day
+  [1, 6],   // Epiphany
+  [5, 1],   // Labour Day
+  [5, 3],   // Constitution Day
+  [8, 15],  // Assumption of Mary
+  [11, 1],  // All Saints' Day
+  [11, 11], // Independence Day
+  [12, 24], // Christmas Eve
+  [12, 25], // Christmas Day
+  [12, 26]  // Second Day of Christmas
+];
+
+// Public holidays in Poland that move with Easter: days after Easter Sunday
+let EASTER_OFFSETS = [
+  0,  // Easter Sunday
+  1,  // Easter Monday
+  49, // Pentecost
+  60  // Corpus Christi
+];
+
+// Easter Sunday as a day counted from March 1 (March 31 = 31, April 1 = 32)
+// Anonymous Gregorian algorithm, valid for any year
+function getEasterMarchDay(year) {
+  let a = year % 19;
+  let b = Math.floor(year / 100);
+  let c = year % 100;
+  let d = Math.floor(b / 4);
+  let e = b % 4;
+  let f = Math.floor((b + 8) / 25);
+  let g = Math.floor((b - f + 1) / 3);
+  let h = (19 * a + b - d - g + 15) % 30;
+  let i = Math.floor(c / 4);
+  let k = c % 4;
+  let l = (32 + 2 * e + 2 * i - h - k) % 7;
+  let m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return h + l - 7 * m + 22;
+}
+
+function isPublicHoliday(year, month, dayOfMonth) {
+  for (let i = 0; i < FIXED_HOLIDAYS.length; i++) {
+    if (FIXED_HOLIDAYS[i][0] === month && FIXED_HOLIDAYS[i][1] === dayOfMonth) return true;
+  }
+
+  // movable holidays are always between March and June
+  if (month < 3 || month > 6) return false;
+
+  let daysBeforeMonth = [0, 31, 61, 92]; // March, April, May, June
+  let marchDay = daysBeforeMonth[month - 3] + dayOfMonth;
+  let daysAfterEaster = marchDay - getEasterMarchDay(year);
+  for (let i = 0; i < EASTER_OFFSETS.length; i++) {
+    if (EASTER_OFFSETS[i] === daysAfterEaster) return true;
+  }
+
+  return false;
+}
+
 let lastHour = -1;
 
 function updateLed() {
@@ -35,13 +93,14 @@ function updateLed() {
   let month = now.getMonth() + 1;
   let day = now.getDay();
   let isWeekend = (day === 0 || day === 6);
+  let isHoliday = isPublicHoliday(now.getFullYear(), month, now.getDate());
   let isSummer = (month >= 4 && month <= 9);
 
   let colorName = "BLUE"; // default for night tariff
 
   if (isSummer) {
-    if (isWeekend) {
-      print("Summer weekend.");
+    if (isWeekend || isHoliday) {
+      print(isWeekend ? "Summer weekend." : "Summer public holiday.");
       if (hour >= 7 && hour < 9) colorName = "LIGHT_GREEN";
       else if (hour >= 9 && hour < 17) colorName = "DARK_GREEN";
       else if (hour >= 17 && hour < 21) colorName = "LIGHT_GREEN";
@@ -52,8 +111,8 @@ function updateLed() {
       else if (hour >= 17 && hour < 21) colorName = "RED";
     }
   } else { // Winter
-    if (isWeekend) {
-      print("Winter weekend.");
+    if (isWeekend || isHoliday) {
+      print(isWeekend ? "Winter weekend." : "Winter public holiday.");
       if (hour >= 7 && hour < 10) colorName = "ORANGE";
       else if (hour >= 10 && hour < 15) colorName = "DARK_GREEN";
       else if (hour >= 15 && hour < 21) colorName = "ORANGE";

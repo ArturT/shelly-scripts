@@ -36,6 +36,8 @@ Summer has two green colors:
 * 🍏 light green - for cheap hours during workdays
 * 🟢 dark green - for the cheapest hours during weekend
 
+Public holidays in Poland use the weekend colors. The script covers all of them, both fixed and movable (based on Easter), for any year.
+
 ### Script: LED Light match Tauron G13 tariff
 
 Source: `shelly-plug-s-gen3/led-light-match-tauron-g13-tariff.js`
