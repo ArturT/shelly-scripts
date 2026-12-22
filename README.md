@@ -2,6 +2,13 @@
 
 Shelly Scripts for devices like Shelly Plug S Gen3
 
+## Table of contents
+
+* [Shelly Plug S Gen3](#shelly-plug-s-gen3)
+  * [Script: LED Light match Tauron G13s tariff](#script-led-light-match-tauron-g13s-tariff)
+  * [Script: LED Light match Tauron G13 tariff](#script-led-light-match-tauron-g13-tariff)
+  * [Script: Temperature Checker](#script-temperature-checker)
+
 ## Shelly Plug S Gen3
 
 __Configuration of the scripts:__
